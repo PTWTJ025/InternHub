@@ -24,7 +24,9 @@
         "orConnectWith": "หรือเข้าสู่ระบบด้วย",
         "noAccount": "ยังไม่มีบัญชี?",
         "signUp": "สมัครสมาชิก",
-        "signInWithGoogle": "เข้าสู่ระบบด้วย Google"
+        "signInWithGoogle": "เข้าสู่ระบบด้วย Google",
+        "loginFailed": "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+        "networkError": "เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง"
     },
     "home": {
         "heroTitle": "ค้นหาโอกาสฝึกงาน",
@@ -66,5 +68,19 @@
         "notFoundTitle": "404",
         "notFoundMessage": "ไม่พบหน้าที่คุณต้องการ",
         "backHome": "กลับหน้าแรก"
+    },
+    "company": {
+        "about": "เกี่ยวกับบริษัท",
+        "website": "เว็บไซต์",
+        "industry": "อุตสาหกรรม",
+        "companySize": "ขนาดบริษัท",
+        "location": "สถานที่ตั้ง",
+        "openPositions": "ตำแหน่งงานที่เปิดรับ",
+        "viewDetails": "ดูรายละเอียด",
+        "backToJobs": "กลับไปหน้างาน",
+        "loading": "กำลังโหลด...",
+        "notFound": "ไม่พบบริษัทที่คุณค้นหา",
+        "employees": "พนักงาน",
+        "visitWebsite": "เยี่ยมชมเว็บไซต์"
     }
 }

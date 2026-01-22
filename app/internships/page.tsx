@@ -253,7 +253,7 @@ export default function InternshipsPage() {
             Find your <span className="text-blue-500">new job</span> today
           </h1>
           <p className="text-gray-600 text-lg mb-12 max-w-2xl">
-            {currentLocale === 'th' 
+            {currentLocale === 'th'
               ? 'หางานฝึกงานหลายพันตำแหน่งในสาขาคอมพิวเตอร์ วิศวกรรม และเทคโนโลยีกำลังรอคุณอยู่'
               : 'Thousands of jobs in the computer, engineering and technology sectors are waiting for you.'}
           </p>
@@ -295,7 +295,7 @@ export default function InternshipsPage() {
               <h3 className="font-semibold text-gray-900 mb-4">
                 {currentLocale === 'th' ? 'ตัวกรอง' : 'Filters'}
               </h3>
-              
+
               {/* Location Filter */}
               <div className="mb-6">
                 <h4 className="font-medium text-gray-900 mb-3">
@@ -328,11 +328,11 @@ export default function InternshipsPage() {
                 <div className="space-y-2">
                   {salaryRanges.map((range) => (
                     <label key={range.value} className="flex items-center gap-3 cursor-pointer">
-                      <input 
-                        type="checkbox" 
+                      <input
+                        type="checkbox"
                         checked={selectedSalary.includes(range.value)}
                         onChange={() => handleCheckboxChange(range.value, selectedSalary, setSelectedSalary)}
-                        className="w-4 h-4 text-blue-500 border-gray-300 rounded focus:ring-blue-500" 
+                        className="w-4 h-4 text-blue-500 border-gray-300 rounded focus:ring-blue-500"
                       />
                       <span className="text-sm text-gray-700">
                         {currentLocale === 'th' ? range.labelTh : range.label}
@@ -350,11 +350,11 @@ export default function InternshipsPage() {
                 <div className="space-y-2">
                   {experienceLevels.map((level) => (
                     <label key={level.value} className="flex items-center gap-3 cursor-pointer">
-                      <input 
-                        type="checkbox" 
+                      <input
+                        type="checkbox"
                         checked={selectedExperience.includes(level.value)}
                         onChange={() => handleCheckboxChange(level.value, selectedExperience, setSelectedExperience)}
-                        className="w-4 h-4 text-blue-500 border-gray-300 rounded focus:ring-blue-500" 
+                        className="w-4 h-4 text-blue-500 border-gray-300 rounded focus:ring-blue-500"
                       />
                       <span className="text-sm text-gray-700">
                         {currentLocale === 'th' ? level.labelTh : level.label}
@@ -372,11 +372,11 @@ export default function InternshipsPage() {
                 <div className="space-y-2">
                   {employmentTypes.map((type) => (
                     <label key={type.value} className="flex items-center gap-3 cursor-pointer">
-                      <input 
-                        type="checkbox" 
+                      <input
+                        type="checkbox"
                         checked={selectedEmployment.includes(type.value)}
                         onChange={() => handleCheckboxChange(type.value, selectedEmployment, setSelectedEmployment)}
-                        className="w-4 h-4 text-blue-500 border-gray-300 rounded focus:ring-blue-500" 
+                        className="w-4 h-4 text-blue-500 border-gray-300 rounded focus:ring-blue-500"
                       />
                       <span className="text-sm text-gray-700">
                         {currentLocale === 'th' ? type.labelTh : type.label}
@@ -396,7 +396,7 @@ export default function InternshipsPage() {
                 </h4>
               </div>
               <p className="text-sm text-gray-600 mb-4">
-                {currentLocale === 'th' 
+                {currentLocale === 'th'
                   ? 'รับการแจ้งเตือนงานใหม่ทางอีเมล'
                   : 'Ut esse aliquam aute. Sit enim labore dolore. Aute ea fugiat commodo ea fois.'}
               </p>
@@ -421,7 +421,7 @@ export default function InternshipsPage() {
                 </h4>
               </div>
               <p className="text-sm text-gray-600 mb-4">
-                {currentLocale === 'th' 
+                {currentLocale === 'th'
                   ? 'อัปโหลดเรซูเม่ของคุณเพื่อให้นายจ้างสามารถค้นหาคุณได้'
                   : 'Quis adipiscing eleifend risus adipiscing magna suscipit quis lorem ipsum dolor sit amet consectetur.'}
               </p>
@@ -449,53 +449,60 @@ export default function InternshipsPage() {
             </div>
 
             <div className="space-y-4">
-              {allInternships.map((job) => (
-                <div key={job.id} className="bg-white rounded-lg p-6 border border-gray-200 hover:shadow-md transition-all cursor-pointer">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-2xl flex-shrink-0">
-                      {job.logo}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-start justify-between mb-2">
-                        <div>
-                          <p className="text-sm text-gray-600 mb-1">{job.company}</p>
-                          <h3 className="font-semibold text-gray-900 mb-1 flex items-center gap-2">
-                            {currentLocale === 'th' ? job.positionTh : job.position}
-                            {job.isNew && (
-                              <span className="px-2 py-1 bg-blue-100 text-blue-600 text-xs font-medium rounded">
-                                New post
-                              </span>
-                            )}
-                          </h3>
+              {allInternships.map((job) => {
+                const companySlug = job.company.toLowerCase().replace(/\s+/g, '-');
+                return (
+                  <div
+                    key={job.id}
+                    onClick={() => window.location.href = `/company/${companySlug}`}
+                    className="bg-white rounded-lg p-6 border border-gray-200 hover:shadow-md transition-all cursor-pointer"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center text-2xl flex-shrink-0">
+                        {job.logo}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-start justify-between mb-2">
+                          <div>
+                            <p className="text-sm text-gray-600 mb-1">{job.company}</p>
+                            <h3 className="font-semibold text-gray-900 mb-1 flex items-center gap-2">
+                              {currentLocale === 'th' ? job.positionTh : job.position}
+                              {job.isNew && (
+                                <span className="px-2 py-1 bg-blue-100 text-blue-600 text-xs font-medium rounded">
+                                  New post
+                                </span>
+                              )}
+                            </h3>
+                          </div>
                         </div>
+
+                        <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
+                          <span className="flex items-center gap-1">
+                            <MapPin size={14} />
+                            {currentLocale === 'th' ? job.locationTh : job.location}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Clock size={14} />
+                            {currentLocale === 'th' ? job.typeTh : job.type}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <DollarSign size={14} />
+                            {job.salary}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Clock size={14} />
+                            {currentLocale === 'th' ? job.timeAgoTh : job.timeAgo}
+                          </span>
+                        </div>
+
+                        <p className="text-sm text-gray-600 leading-relaxed">
+                          {job.description}
+                        </p>
                       </div>
-                      
-                      <div className="flex items-center gap-4 text-sm text-gray-500 mb-3">
-                        <span className="flex items-center gap-1">
-                          <MapPin size={14} />
-                          {currentLocale === 'th' ? job.locationTh : job.location}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock size={14} />
-                          {currentLocale === 'th' ? job.typeTh : job.type}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <DollarSign size={14} />
-                          {job.salary}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Clock size={14} />
-                          {currentLocale === 'th' ? job.timeAgoTh : job.timeAgo}
-                        </span>
-                      </div>
-                      
-                      <p className="text-sm text-gray-600 leading-relaxed">
-                        {job.description}
-                      </p>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Pagination */}

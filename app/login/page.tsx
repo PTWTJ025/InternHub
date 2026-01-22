@@ -18,12 +18,22 @@ export default function LoginPage() {
     const [currentLocale, setCurrentLocale] = useState<Locale>('th');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    const [isPageLoading, setIsPageLoading] = useState(true);
 
     useEffect(() => {
         const match = document.cookie.match(/locale=([^;]+)/);
         if (match) {
             setCurrentLocale(match[1] as Locale);
         }
+
+        // Simulate page loading
+        const timer = setTimeout(() => {
+            setIsPageLoading(false);
+        }, 500);
+
+        return () => clearTimeout(timer);
     }, []);
 
     const switchLanguage = () => {
@@ -33,12 +43,96 @@ export default function LoginPage() {
         window.location.reload();
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // TODO: Add actual authentication logic here
-        // For now, just redirect to dashboard
-        router.push('/dashboard');
+        setError('');
+        setIsLoading(true);
+
+        try {
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email, password }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                // Show error message from backend
+                setError(data.error || t('loginFailed'));
+                setIsLoading(false);
+                return;
+            }
+
+            // Login successful
+            if (data.success) {
+                // Redirect to dashboard
+                router.push('/dashboard');
+            } else {
+                setError(t('loginFailed'));
+                setIsLoading(false);
+            }
+        } catch (err) {
+            console.error('Login error:', err);
+            setError(t('networkError'));
+            setIsLoading(false);
+        }
     };
+
+    // Loading skeleton
+    if (isPageLoading) {
+        return (
+            <div
+                className="min-h-screen flex flex-col"
+                style={{
+                    background: 'linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #dbeafe 100%)'
+                }}
+            >
+                {/* Language Switcher Skeleton */}
+                <div className="absolute top-6 right-6 z-50">
+                    <div className="w-20 h-10 bg-gray-200 rounded-full animate-pulse"></div>
+                </div>
+
+                <main className="flex-grow flex flex-col lg:flex-row items-center justify-center px-6 md:px-12 lg:px-20 py-20 lg:py-24 gap-8 lg:gap-16">
+                    {/* Left Side Skeleton */}
+                    <div className="flex-1 max-w-xl text-center lg:text-left">
+                        <div className="space-y-4 mb-8">
+                            <div className="h-12 bg-gray-200 rounded-lg animate-pulse w-3/4"></div>
+                            <div className="h-12 bg-gray-200 rounded-lg animate-pulse w-2/3"></div>
+                        </div>
+                        <div className="space-y-3 mb-8">
+                            <div className="h-6 bg-gray-200 rounded animate-pulse w-full"></div>
+                            <div className="h-6 bg-gray-200 rounded animate-pulse w-5/6"></div>
+                        </div>
+                        <div className="h-14 bg-gray-200 rounded-full animate-pulse w-48"></div>
+                    </div>
+
+                    {/* Right Side - Form Skeleton */}
+                    <div className="w-full max-w-md">
+                        <div className="bg-white/70 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/50">
+                            <div className="space-y-5">
+                                <div className="h-14 bg-gray-200 rounded-xl animate-pulse"></div>
+                                <div className="h-14 bg-gray-200 rounded-xl animate-pulse"></div>
+                                <div className="flex justify-between">
+                                    <div className="h-5 bg-gray-200 rounded animate-pulse w-24"></div>
+                                    <div className="h-5 bg-gray-200 rounded animate-pulse w-24"></div>
+                                </div>
+                                <div className="h-14 bg-gray-200 rounded-xl animate-pulse"></div>
+                                <div className="h-px bg-gray-200"></div>
+                                <div className="h-14 bg-gray-200 rounded-xl animate-pulse"></div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+
+                <footer className="py-6 text-center">
+                    <div className="h-4 bg-gray-200 rounded animate-pulse w-48 mx-auto"></div>
+                </footer>
+            </div>
+        );
+    }
 
     return (
         <div
@@ -109,6 +203,13 @@ export default function LoginPage() {
                 <div className="w-full max-w-md">
                     <div className="bg-white/70 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/50">
                         <form onSubmit={handleSubmit} className="space-y-5">
+                            {/* Error Message */}
+                            {error && (
+                                <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm">
+                                    {error}
+                                </div>
+                            )}
+
                             {/* Email Input */}
                             <div>
                                 <div className="relative">
@@ -167,12 +268,13 @@ export default function LoginPage() {
                             {/* Sign In Button */}
                             <button
                                 type="submit"
+                                disabled={isLoading}
                                 className="w-full py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold rounded-xl
                                          hover:from-blue-600 hover:to-blue-700 transition-all duration-200
                                          shadow-lg shadow-blue-200 hover:shadow-xl hover:shadow-blue-300
-                                         active:scale-[0.98]"
+                                         active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
                             >
-                                {t('signIn')}
+                                {isLoading ? 'กำลังเข้าสู่ระบบ...' : t('signIn')}
                             </button>
 
                             {/* Divider */}

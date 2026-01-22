@@ -24,7 +24,9 @@
         "orConnectWith": "Or connect with",
         "noAccount": "Don't have an account?",
         "signUp": "Sign up",
-        "signInWithGoogle": "Sign in with Google"
+        "signInWithGoogle": "Sign in with Google",
+        "loginFailed": "Invalid email or password",
+        "networkError": "Connection error. Please try again."
     },
     "home": {
         "heroTitle": "Find Your Perfect",
@@ -66,5 +68,19 @@
         "notFoundTitle": "404",
         "notFoundMessage": "This page could not be found.",
         "backHome": "Back to Home"
+    },
+    "company": {
+        "about": "About Company",
+        "website": "Website",
+        "industry": "Industry",
+        "companySize": "Company Size",
+        "location": "Location",
+        "openPositions": "Open Positions",
+        "viewDetails": "View Details",
+        "backToJobs": "Back to Jobs",
+        "loading": "Loading...",
+        "notFound": "Company not found",
+        "employees": "employees",
+        "visitWebsite": "Visit Website"
     }
 }
