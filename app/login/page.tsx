@@ -1,113 +1,220 @@
-import React from 'react';
-import { Mail, Lock, Eye } from 'lucide-react';
-import { Header } from '../components/ui/Header';
-import { Card } from '../components/ui/Card';
-import { Button } from '../components/ui/Button';
+'use client';
+
+import { useState, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
+import { Eye, EyeOff, Globe, Rocket } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+
+type Locale = 'th' | 'en';
 
 export default function LoginPage() {
+    const t = useTranslations('login');
+    const tCommon = useTranslations('common');
+    const router = useRouter();
+
+    const [showPassword, setShowPassword] = useState(false);
+    const [rememberMe, setRememberMe] = useState(false);
+    const [currentLocale, setCurrentLocale] = useState<Locale>('th');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+
+    useEffect(() => {
+        const match = document.cookie.match(/locale=([^;]+)/);
+        if (match) {
+            setCurrentLocale(match[1] as Locale);
+        }
+    }, []);
+
+    const switchLanguage = () => {
+        const newLocale: Locale = currentLocale === 'th' ? 'en' : 'th';
+        document.cookie = `locale=${newLocale};path=/;max-age=31536000`;
+        setCurrentLocale(newLocale);
+        window.location.reload();
+    };
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        // TODO: Add actual authentication logic here
+        // For now, just redirect to dashboard
+        router.push('/dashboard');
+    };
+
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex flex-col font-sans">
-            <Header />
+        <div
+            className="min-h-screen flex flex-col"
+            style={{
+                background: 'linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #dbeafe 100%)'
+            }}
+        >
+            {/* Language Switcher - Fixed Position */}
+            <div className="absolute top-6 right-6 z-50">
+                <button
+                    onClick={switchLanguage}
+                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-gray-200 
+                             hover:bg-gray-50 transition-all shadow-sm hover:shadow-md"
+                >
+                    <Globe size={16} className="text-blue-500" />
+                    <span className="text-sm font-medium text-gray-700">
+                        {currentLocale === 'th' ? 'TH' : 'EN'}
+                    </span>
+                </button>
+            </div>
 
-            <main className="flex-grow flex items-center justify-center px-4">
-                <Card className="relative w-full max-w-md p-8 bg-white/70 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/40">
+            {/* Main Content */}
+            <main className="flex-grow flex flex-col lg:flex-row items-center justify-center px-6 md:px-12 lg:px-20 py-20 lg:py-24 gap-8 lg:gap-16">
 
-                    {/* Glow Effect */}
-                    <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-200/30 to-indigo-200/30 blur-2xl -z-10" />
+                {/* Left Side - Hero Section */}
+                <div className="flex-1 max-w-xl text-center lg:text-left">
 
-                    <div className="mb-8 text-center">
-                        <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight">
-                            Welcome Back
-                        </h2>
-                        <p className="text-gray-500 mt-2 text-sm">
-                            Sign in to continue to <span className="font-semibold text-gray-700">InternHub</span>
-                        </p>
-                    </div>
+                    {/* Hero Title */}
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                        {t('welcomeTitle').split(' ').slice(0, 2).join(' ')}
+                        <br />
+                        <span className="text-blue-500">{t('welcomeTitle').split(' ').slice(2).join(' ')}</span>
+                    </h1>
 
-                    <form className="space-y-6">
-                        {/* Email */}
-                        <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-1 ml-1">
-                                Email Address
-                            </label>
-                            <div className="relative group">
-                                <Mail
-                                    size={18}
-                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-600 transition"
-                                />
-                                <input
-                                    type="email"
-                                    placeholder="name@company.com"
-                                    className="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-gray-200 text-gray-900
-                                    placeholder:text-gray-400 shadow-sm
-                                    focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500
-                                    transition-all"
-                                />
+                    <p className="text-gray-600 text-lg mb-8 leading-relaxed">
+                        {t('welcomeSubtitle')}
+                        <br />
+                        <span className="text-blue-500 font-medium">{t('platformDescription')}</span>
+                    </p>
+
+                    {/* CTA Button */}
+                    <Link href="/internships">
+                        <button className="px-8 py-4 border-2 border-blue-500 text-blue-500 font-semibold rounded-full
+                                         hover:bg-blue-500 hover:text-white transition-all duration-300
+                                         shadow-lg hover:shadow-blue-200 hover:shadow-xl">
+                            {t('exploreButton')}
+                        </button>
+                    </Link>
+
+                    {/* Illustration */}
+                    {/* <div className="mt-12 relative hidden lg:block">
+                        <div className="w-72 h-72 mx-auto lg:mx-0 relative">
+                            <div className="absolute inset-0 bg-gradient-to-br from-blue-300 to-blue-400 rounded-full opacity-20 animate-pulse blur-2xl"></div>
+                            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                                <div className="w-40 h-40 bg-gradient-to-br from-blue-500 to-blue-600 rounded-3xl rotate-12 flex items-center justify-center shadow-2xl shadow-blue-300">
+                                    <Rocket size={64} className="text-white -rotate-12" />
+                                </div>
                             </div>
+                            <div className="absolute -bottom-4 left-0 w-24 h-12 bg-gradient-to-r from-gray-200 to-gray-100 rounded-full opacity-60 animate-bounce" style={{ animationDuration: '3s' }}></div>
+                            <div className="absolute -bottom-2 right-8 w-20 h-10 bg-gradient-to-r from-gray-200 to-gray-100 rounded-full opacity-40 animate-bounce" style={{ animationDuration: '4s' }}></div>
+                            <div className="absolute bottom-12 -right-4 w-16 h-8 bg-gradient-to-r from-blue-200 to-blue-100 rounded-full opacity-50 animate-bounce" style={{ animationDuration: '5s' }}></div>
                         </div>
+                    </div> */}
+                </div>
 
-                        {/* Password */}
-                        <div>
-                            <div className="flex items-center justify-between mb-1 ml-1">
-                                <label className="text-sm font-semibold text-gray-700">
-                                    Password
+                {/* Right Side - Login Form */}
+                <div className="w-full max-w-md">
+                    <div className="bg-white/70 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/50">
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            {/* Email Input */}
+                            <div>
+                                <div className="relative">
+                                    <input
+                                        type="email"
+                                        placeholder={t('emailPlaceholder')}
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        className="w-full px-4 py-4 rounded-xl bg-gray-50 border border-gray-200 text-gray-900
+                                                 placeholder:text-gray-400
+                                                 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400
+                                                 transition-all"
+                                    />
+                                </div>
+                            </div>
+
+                            {/* Password Input */}
+                            <div>
+                                <div className="relative">
+                                    <input
+                                        type={showPassword ? 'text' : 'password'}
+                                        placeholder={t('passwordPlaceholder')}
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        className="w-full px-4 py-4 pr-12 rounded-xl bg-gray-50 border border-gray-200 text-gray-900
+                                                 placeholder:text-gray-400
+                                                 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400
+                                                 transition-all"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                                    >
+                                        {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Remember Me & Forgot Password */}
+                            <div className="flex items-center justify-between">
+                                <label className="flex items-center gap-2 cursor-pointer">
+                                    <input
+                                        type="checkbox"
+                                        checked={rememberMe}
+                                        onChange={(e) => setRememberMe(e.target.checked)}
+                                        className="w-4 h-4 rounded border-gray-300 text-blue-500 focus:ring-blue-400"
+                                    />
+                                    <span className="text-sm text-gray-600">{t('rememberMe')}</span>
                                 </label>
-                                <a
-                                    href="#"
-                                    className="text-xs font-bold text-blue-600 hover:text-blue-700"
-                                >
-                                    Forgot password?
-                                </a>
+                                <Link href="/forgot-password" className="text-sm text-gray-600 hover:text-blue-500 transition-colors">
+                                    {t('forgotPassword')}
+                                </Link>
                             </div>
 
-                            <div className="relative group">
-                                <Lock
-                                    size={18}
-                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-blue-600 transition"
-                                />
-                                <input
-                                    type="password"
-                                    placeholder="Password"
-                                    className="w-full pl-11 pr-12 py-3 rounded-xl bg-white border border-gray-200 text-gray-900
-                                    placeholder:text-gray-400 shadow-sm
-                                    focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500
-                                    transition-all"
-                                />
-                                <Eye
-                                    size={18}
-                                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-300"
-                                />
-                            </div>
-                        </div>
-
-                        {/* Button */}
-                        <Button
-                            type="submit"
-                            className="w-full py-3 rounded-xl font-bold text-white
-                            bg-gradient-to-r from-blue-600 to-indigo-600
-                            hover:from-blue-700 hover:to-indigo-700
-                            shadow-lg shadow-blue-200
-                            hover:scale-[1.02] active:scale-[0.98]
-                            transition-all duration-200"
-                        >
-                            Sign In
-                        </Button>
-
-                        <p className="text-center text-sm text-gray-500 pt-6">
-                            Don&apos;t have an account?{' '}
-                            <a
-                                href="#"
-                                className="font-bold text-blue-600 hover:underline"
+                            {/* Sign In Button */}
+                            <button
+                                type="submit"
+                                className="w-full py-4 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold rounded-xl
+                                         hover:from-blue-600 hover:to-blue-700 transition-all duration-200
+                                         shadow-lg shadow-blue-200 hover:shadow-xl hover:shadow-blue-300
+                                         active:scale-[0.98]"
                             >
-                                Sign up
-                            </a>
-                        </p>
-                    </form>
-                </Card>
+                                {t('signIn')}
+                            </button>
+
+                            {/* Divider */}
+                            <div className="flex items-center gap-4 my-6">
+                                <div className="flex-1 h-px bg-gray-200"></div>
+                                <span className="text-sm text-gray-400">{t('orConnectWith')}</span>
+                                <div className="flex-1 h-px bg-gray-200"></div>
+                            </div>
+
+                            {/* Social Login Buttons */}
+                            <div className="flex justify-center">
+                                {/* Google */}
+                                <button
+                                    type="button"
+                                    className="w-full h-14 flex items-center justify-center gap-3 rounded-xl border border-gray-200 
+                                             bg-white hover:bg-gray-50 transition-all shadow-sm hover:shadow-md"
+                                >
+                                    <svg viewBox="0 0 24 24" className="w-6 h-6">
+                                        <path fill="#EA4335" d="M5.26620003,9.76452941 C6.19878754,6.93863203 8.85444915,4.90909091 12,4.90909091 C13.6909091,4.90909091 15.2181818,5.50909091 16.4181818,6.49090909 L19.9090909,3 C17.7818182,1.14545455 15.0545455,0 12,0 C7.27006974,0 3.1977497,2.69829785 1.23999023,6.65002441 L5.26620003,9.76452941 Z" />
+                                        <path fill="#34A853" d="M16.0407269,18.0125889 C14.9509167,18.7163016 13.5660892,19.0909091 12,19.0909091 C8.86648613,19.0909091 6.21911939,17.076871 5.27698177,14.2678769 L1.23746264,17.3349879 C3.19279051,21.2936293 7.26500293,24 12,24 C14.9328362,24 17.7353462,22.9573905 19.834192,20.9995801 L16.0407269,18.0125889 Z" />
+                                        <path fill="#4A90E2" d="M19.834192,20.9995801 C22.0291676,18.9520994 23.4545455,15.903663 23.4545455,12 C23.4545455,11.2909091 23.3454545,10.5272727 23.1818182,9.81818182 L12,9.81818182 L12,14.4545455 L18.4363636,14.4545455 C18.1187732,16.013626 17.2662994,17.2212117 16.0407269,18.0125889 L19.834192,20.9995801 Z" />
+                                        <path fill="#FBBC05" d="M5.27698177,14.2678769 C5.03832634,13.556323 4.90909091,12.7937589 4.90909091,12 C4.90909091,11.2182781 5.03443647,10.4668121 5.26620003,9.76452941 L1.23999023,6.65002441 C0.43658717,8.26043162 0,10.0753848 0,12 C0,13.9195484 0.444780743,15.7301709 1.23746264,17.3349879 L5.27698177,14.2678769 Z" />
+                                    </svg>
+                                    <span className="text-gray-600 font-medium">{t('signInWithGoogle')}</span>
+                                </button>
+                            </div>
+
+                            {/* Sign Up Link */}
+                            <p className="text-center text-gray-600 pt-4">
+                                {t('noAccount')}{' '}
+                                <Link href="/register" className="font-bold text-blue-500 hover:text-blue-600 transition-colors">
+                                    {t('signUp')}
+                                </Link>
+                            </p>
+                        </form>
+                    </div>
+                </div>
             </main>
 
+            {/* Footer */}
             <footer className="py-6 text-center text-gray-400 text-sm">
-                © 2026 InternHub. All rights reserved.
+                {tCommon('footer')}
             </footer>
         </div>
     );
